@@ -12,6 +12,7 @@ export function App() {
         <main className="min-h-0 flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/assemblees/:slug" element={<HomePage />} />
             <Route path="/admin/*" element={<AdminPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

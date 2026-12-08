@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "leaflet/dist/leaflet.css";
+@import "leaflet.markercluster/dist/MarkerCluster.css";
 
 /* Palette CMCI WORLD MAP : vert profond, blanc, gris clair.
    Variables compatibles shadcn/ui. */
@@ -69,4 +70,51 @@
 /* La carte reste sous les panneaux flottants */
 .leaflet-container {
   @apply z-0 font-sans;
+}
+
+/* Marqueurs et regroupements (leaflet.markercluster) */
+
+.cmci-pin {
+  background: none;
+  border: none;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+  transition: transform 150ms ease;
+}
+.cmci-pin:hover {
+  transform: translateY(-2px);
+}
+.cmci-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--primary) 92%, transparent);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--primary) 22%, transparent),
+    0 4px 12px rgb(0 0 0 / 0.2);
+}
+.leaflet-tooltip {
+  @apply rounded-md border-border px-2.5 py-1.5 font-sans text-xs shadow-md;
+}
+
+/* Apparition discrète des panneaux */
+@keyframes cmci-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-in {
+  animation: cmci-fade-in 200ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+  }
 }

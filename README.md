@@ -22,7 +22,9 @@ Les deux restent séparés dans le code : `src/client` (navigateur) et `src/work
 CMCI-WORLD-MAP/
 ├── index.html                 Point d'entrée HTML
 ├── public/                    Fichiers statiques (favicon…)
-├── migrations/                Migrations SQL D1 (phase 4)
+├── migrations/                Migrations SQL D1
+├── seeds/                     Données des assemblées (churches.json) + SQL généré
+├── scripts/                   Outils (génération du fichier SQL des données)
 ├── docs/                      Documentation (feuille de route)
 ├── src/
 │   ├── client/                FRONTEND (React)
@@ -55,6 +57,13 @@ npm install
 npm run dev
 ```
 
+Première fois (ou après une nouvelle migration), préparer la base locale :
+
+```bash
+npm run db:migrate:local
+npm run db:seed:local
+```
+
 Puis ouvrir http://localhost:5173
 
 - `/` : carte mondiale
@@ -71,8 +80,35 @@ Puis ouvrir http://localhost:5173
 | `npm run typecheck`         | Vérification TypeScript seule                         |
 | `npm run cf-typegen`        | Régénère les types après modification de wrangler.jsonc |
 | `npm run db:migrate:local`  | Applique les migrations sur la base locale            |
+| `npm run db:seed:local`     | Charge les assemblées d'exemple dans la base locale   |
+| `npm run db:reset:local`    | Vide la base locale puis migrations + données          |
 | `npm run db:migrate:remote` | Applique les migrations en production (après accord) |
 | `npm run deploy`            | Build + déploiement Cloudflare (après accord)         |
+
+## Données des assemblées
+
+La liste des assemblées est maintenue dans `seeds/churches.json` (une entrée par assemblée :
+nom, pays, région, ville, adresse, coordonnées, contacts publics, horaires, source).
+`npm run db:seed:local` régénère `seeds/local-seed.sql` puis le charge dans la base locale
+(sans doublons : relançable à volonté).
+
+- `precision: "approximate"` : seule la ville ou le quartier est connu (ex. églises de maison
+  dont l'adresse est communiquée sur demande). La carte l'indique à l'utilisateur.
+- `source` : page d'où provient l'information (usage interne, jamais exposée par l'API).
+- Seuls les contacts publiés par les assemblées elles-mêmes sont renseignés.
+
+## API publique (lecture seule)
+
+| Route                                       | Rôle                                         |
+| ------------------------------------------- | -------------------------------------------- |
+| `GET /api/health`                           | État de l'API et de la base                  |
+| `GET /api/churches?country=FR&city=Toulouse` | Assemblées actives (filtres facultatifs)     |
+| `GET /api/churches/filters`                 | Pays et villes disposant d'assemblées        |
+| `GET /api/churches/nearby?lat=..&lng=..`     | Assemblées les plus proches (distance en km) |
+| `GET /api/churches/:slug`                   | Fiche complète avec horaires                 |
+
+Seuls les contacts marqués comme publics (`show_phone`, `show_email`…) sont renvoyés.
+Les assemblées inactives ne sont jamais exposées.
 
 ## Sécurité
 

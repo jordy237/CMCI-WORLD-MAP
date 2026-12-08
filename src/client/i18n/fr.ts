@@ -9,10 +9,49 @@ export const fr = {
     admin: "Administration",
   },
   home: {
-    searchPlaceholder: "Rechercher un pays, une ville ou une assemblée…",
+    searchPlaceholder: "Ville, pays, nom…",
+    searchLabel: "Rechercher une assemblée",
+    clearSearch: "Effacer la recherche",
     aroundMe: "Autour de moi",
-    comingSoon: "Disponible prochainement",
+    locating: "Localisation…",
+    allCountries: "Tous les pays",
+    allCities: "Toutes les villes",
+    countryLabel: "Pays",
+    cityLabel: "Ville",
+    resetFilters: "Réinitialiser",
+    results: (n: number) => (n <= 1 ? `${n} assemblée` : `${n} assemblées`),
+    nearestTitle: "Les plus proches de vous",
+    closeNearby: "Fermer",
+    noResults: "Aucune assemblée ne correspond à votre recherche.",
+    loading: "Chargement des assemblées…",
+    loadError: "Impossible de charger les assemblées. Vérifiez votre connexion.",
+    retry: "Réessayer",
+    geoDenied: "Localisation refusée. Autorisez-la dans votre navigateur pour voir les assemblées proches.",
+    geoUnavailable: "Votre position n'a pas pu être déterminée.",
+    geoUnsupported: "La géolocalisation n'est pas disponible sur cet appareil.",
+    youAreHere: "Vous êtes ici",
+    showList: "Voir la liste",
+    hideList: "Masquer la liste",
   },
+  church: {
+    back: "Retour à la liste",
+    address: "Adresse",
+    schedule: "Horaires des cultes et réunions",
+    noSchedule: "Horaires non communiqués.",
+    contact: "Contact",
+    leader: "Responsable",
+    call: "Appeler",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    directions: "Itinéraire",
+    website: "Site web",
+    approximate:
+      "Position approximative : l'adresse exacte n'est pas publiée. Contactez l'assemblée avant de vous déplacer.",
+    approximateShort: "Position approximative",
+    notFound: "Cette assemblée est introuvable ou n'est plus active.",
+    away: (km: number) => (km < 1 ? `à ${Math.round(km * 1000)} m` : `à ${km.toLocaleString("fr-FR")} km`),
+  },
+  days: ["", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
   admin: {
     title: "Espace administrateur",
     protectedNotice: "Cet espace sera protégé par authentification (phase 7).",
@@ -21,8 +60,7 @@ export const fr = {
     title: "Page introuvable",
     back: "Retour à la carte",
   },
-} as const;
+};
 
 /** Structure de traduction : toute nouvelle langue doit respecter cette forme. */
-type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };
-export type Messages = DeepString<typeof fr>;
+export type Messages = typeof fr;

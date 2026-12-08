@@ -12,7 +12,10 @@
     "cf-typegen": "wrangler types src/worker/worker-configuration.d.ts",
     "db:migrate:local": "wrangler d1 migrations apply cmci-world-map-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply cmci-world-map-db --remote",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "db:seed:local": "npm run db:seed:generate && wrangler d1 execute cmci-world-map-db --local --file seeds/local-seed.sql",
+    "db:reset:local": "node -e \"require('fs').rmSync('.wrangler/state/v3/d1',{recursive:true,force:true})\" && npm run db:migrate:local && npm run db:seed:local",
+    "db:seed:generate": "node scripts/generate-seed.mjs"
   },
   "engines": {
     "node": ">=22.22.0"
@@ -27,6 +30,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-leaflet": "^5.0.0",
+    "react-leaflet-cluster": "^4.1.3",
     "react-router": "^8.5.3",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
@@ -35,6 +39,7 @@
     "@cloudflare/vite-plugin": "^1.72.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/leaflet": "^1.9.23",
+    "@types/leaflet.markercluster": "^1.5.6",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

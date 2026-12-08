@@ -1,10 +1,12 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { Globe2, ShieldCheck } from "lucide-react";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const t = useT();
+  const { pathname } = useLocation();
+  const onMap = pathname === "/" || pathname.startsWith("/assemblees/");
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
@@ -20,7 +22,7 @@ export function Header() {
         <span className="text-sm font-semibold tracking-wide">{t.app.name}</span>
       </Link>
       <nav className="flex items-center gap-1">
-        <NavLink to="/" end className={linkClass}>
+        <NavLink to="/" className={() => linkClass({ isActive: onMap })}>
           {t.nav.map}
         </NavLink>
         <NavLink to="/admin" className={linkClass}>

@@ -3,10 +3,10 @@
 | Phase | Contenu                                                     | État        |
 | ----- | ----------------------------------------------------------- | ----------- |
 | 1     | Dossier indépendant, initialisation, configuration          | ✅ Terminé  |
-| 2     | Architecture technique et interface publique                | À valider   |
-| 3     | Carte mondiale, regroupement, recherche, « Autour de moi »  | À venir     |
-| 4     | Base D1 (migrations, index, contraintes) et API REST        | À venir     |
-| 5     | Fiches des assemblées (appeler, WhatsApp, email, itinéraire) | À venir     |
+| 2     | Architecture technique et interface publique                | ✅ Terminé  |
+| 3     | Carte mondiale, regroupement, recherche, « Autour de moi »  | ✅ Terminé  |
+| 4     | Base D1 (migrations, index, contraintes) et API REST        | ✅ Lecture publique |
+| 5     | Fiches des assemblées (appeler, WhatsApp, email, itinéraire) | ✅ Version 1 |
 | 6     | Administration : dashboard, CRUD, import/export CSV         | À venir     |
 | 7     | Authentification, sessions, rôles, permissions serveur      | À venir     |
 | 8     | Tests, sécurité, optimisation                               | À venir     |
